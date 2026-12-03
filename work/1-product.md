@@ -4,25 +4,56 @@
 
 | Bước bạn làm | File và sự kiện | Cột quan trọng | Dấu vết này nói được gì, không nói được gì |
 |---|---|---|---|
-| | | | |
+| Đăng nhập, vào Lớp học AI | `02_app_sessions.csv`: `logged_in`, `session_started`, `view_opened` với `man_hinh=classroom` | `ma_hv`, `thoi_diem_vn`, `su_kien`, `thiet_bi` (với `session_started`), `man_hinh` (với `view_opened`) | Biết người học đăng nhập, mở phiên và mở màn Lớp học AI khi nào. Không chứng minh họ đã học hay chọn module nào; từ điển không mô tả sự kiện riêng cho thao tác chọn module. |
+| Bật video bài giảng | `04_video_events.csv`: `video_opened` | `ma_hv`, `thoi_diem_vn`, `video`, `ngay_hoc`, `mo_tu_giay` | Biết video được mở khi nào, bắt đầu từ giây nào; `mo_tu_giay>0` có thể là xem tiếp. Không chứng minh đã xem đủ 3 phút hay hiểu bài. |
+| Xem video ít nhất 3 phút; dừng hoặc chuyển tab | `04_video_events.csv`: `video_segments_flushed`; đối chiếu danh mục `03_videos.csv` | `ma_hv`, `video`, `cac_doan_da_xem`, `ly_do_ghi`, `so_lan_dung`, `so_lan_chuyen_tab`, `toc_do_phat`; `do_dai_giay` ở file 03 | Biết các đoạn trình phát đã phát; gộp đoạn trùng để tính số giây nội dung đã phát, chia độ dài để tính độ phủ. Không đồng nghĩa thời gian thực học đủ 3 phút vì có tốc độ phát, xem lặp; cũng không chứng minh người học chú ý hay hiểu. Đoạn trống không có nghĩa chưa từng xem. |
+| Trả lời câu hỏi bật lên giữa video (nếu có) | Không có sự kiện nộp đáp án hoặc kết quả đúng/sai riêng trong bộ data được mô tả. Dấu vết liên quan: `04_video_events.csv` / `video_seeked`; `05_tutor_chat.csv` nếu có hỏi AI khi làm bài | `tua_qua_cau_hoi`, `tua_tu_giay`, `tua_den_giay` ở file 04; `dang_lam_bai`, `lan_hoi_thu_ve_cung_cau`, `cau_hoc_vien_viet` ở file 05 | Biết có tua vượt câu hỏi hoặc hỏi AI trong ngữ cảnh làm bài. Không biết trực tiếp người học đã trả lời câu nào, chọn gì hay đúng/sai; không có log hỏi AI cũng không có nghĩa chưa làm bài. |
+| Hỏi Snoop một câu và đọc câu trả lời | `05_tutor_chat.csv`: một dòng tin người học kèm câu AI trả lời; không có cột `su_kien`. Không có dấu vết riêng xác nhận đã đọc | `ma_tin`, `ma_hv`, `thoi_diem_vn`, `ngay_hoc`, `kenh`, `kieu`, `agent_duoc_goi`, `agent_tra_loi`, `cau_hoc_vien_viet`, `cau_ai_tra_loi`, `do_tre_ms` | Biết người học hỏi gì, agent nào thực sự trả lời, nội dung trả lời và độ trễ nếu có. Có câu AI trả lời không chứng minh người học đã đọc, hiểu hoặc thấy hữu ích. Khi nối với video ở file 03/04, dùng `ngay_hoc` làm ngữ cảnh ngày học vì mã `video` khác nhau; không xác định duy nhất video nếu ngày đó có nhiều video. |
+| Đợi bạn học AI (Ducky, Naveen, Cụt, Dino) lên tiếng | `06_ai_classmate_messages.csv`: một dòng khi lời bạn học AI hiện ra với một người học; không có cột `su_kien` | `ma_hv`, `thoi_diem_vn`, `ngay_hoc`, `agent`, `loi_ai_ma`, `vi_tri_trong_video_giay` | Biết lời của agent nào đã hiện ở mốc video nào. Không chứng minh người học đã đọc hoặc suy nghĩ về lời đó; cùng `loi_ai_ma` có thể hiện lại khi xem lại, không phải mỗi dòng là một lời mới. |
+| Trả lời một lời của bạn học AI | `05_tutor_chat.csv`: `kenh=video_discussion_reply`, `kieu=reply`; nối sang `06_ai_classmate_messages.csv` bằng `dang_tra_loi_loi_ai_ma=loi_ai_ma`, kèm `ma_hv` | `ma_tin`, `ma_hv`, `thoi_diem_vn`, `dang_tra_loi_loi_ai_ma`, `loi_ai_dang_duoc_tra_loi`, `cau_hoc_vien_viet`, `agent_duoc_goi`, `agent_tra_loi`, `cau_ai_tra_loi` | Biết người học trả lời lời AI nào và viết gì. Cần đọc nội dung để đánh giá mức độ suy nghĩ, không thể coi mọi tin trả lời là hiểu bài. Mã nối chỉ có từ 23/09; nếu lời AI hiện nhiều lần, mã và người học chưa xác định duy nhất lần hiển thị, cần đối chiếu thời điểm. |
+| Bôi đen câu trên slide và bấm hỏi (nếu học bằng slide; bỏ qua nếu là video) | `05_tutor_chat.csv`: nhận diện qua câu tự điền “giải thích giúp mình đoạn này trong bài giảng: …” khi tin được gửi; không có sự kiện riêng cho bôi đen/tự điền | `ma_tin`, `ma_hv`, `thoi_diem_vn`, `kenh`, `kieu`, `cau_hoc_vien_viet`, `cau_ai_tra_loi` | Có thể nhận diện tin có mẫu câu do app tự điền. Nếu chỉ bôi đen hoặc tự điền mà chưa gửi thì không có dấu vết được mô tả; mẫu câu cũng không chứng minh người học tự đặt câu hỏi hay đã hiểu sau khi hỏi. |
+| Mở tab Sổ hiểu bài | `08_notebook_events.csv`: `so_hieu_bai_opened` | `ma_hv`, `thoi_diem_vn`, `ngay_hoc`, `module`, `so_y_cua_phan`, `so_y_da_viet` | Biết đã mở sổ ở module nào, số ý của phần và số ý đã viết lúc mở. Không chứng minh lần mở này có viết thêm hay học được gì. |
+| Viết lại một ý chính bằng lời của mình trong sổ | `07_notebook_entries.csv`: một dòng ý chính, `che_do=viet`; không phải sự kiện từng lần gõ | `ma_hv`, `ngay_hoc`, `module`, `y_chinh`, `che_do`, `hoc_vien_viet`, `tao_luc_vn`, `cap_nhat_luc_vn` | Đọc được bản viết cuối cùng của người học về một ý. Không có chữ gõ nháp hay lịch sử từng lần sửa; nội dung lưu lại không tự chứng minh người học tự diễn đạt, hiểu đúng hoặc nhớ lâu. |
+| Nhờ Snoop nhận xét bản viết trong sổ | `08_notebook_events.csv`: `so_hieu_bai_reviewed`; đối chiếu nội dung ở `07_notebook_entries.csv` theo `ma_hv`, `ngay_hoc`, `module`, `y_chinh`, `che_do` | File 08: `thoi_diem_vn`, `y_chinh`, `che_do`, `lan_nho_nhan_xet`; file 07: `hoc_vien_viet`, `snoop_nhan_xet`, `so_lan_nho_nhan_xet` | Biết Snoop đã nhận xét xong và đây là lần thứ mấy; file 07 cho biết bản viết cuối cùng và nhận xét tương ứng. Không có đủ các bản cũ để kết luận tiến bộ qua từng lần, cũng không biết người học đã đọc, sửa theo hay ghi nhớ nhận xét. |
 
-**Câu hỏi Snoop và câu trả lời** (ảnh chụp): ![](./img/snoop-1.png)
+**Câu hỏi Snoop và câu trả lời** (ảnh chụp): [Screenshot](./img/snoop-1.png)
 
 Câu trả lời đó có giúp bạn hiểu không, vì sao:
 
 ## Core Action Card (Bước 2)
 
-**Core job của người học:**
+**Core job của người học:** Nắm được kiến thức nền và gỡ chỗ chưa hiểu trước buổi lớp, để theo kịp phần trao đổi và tự làm được bài tập liên quan. Nếu không có Preclass, người học vẫn phải tự đọc/xem tài liệu, tìm người giải thích và tự kiểm tra mức độ hiểu của mình.
 
 | | Core action (ai · làm gì · với cái gì · thế nào là xong) | Core value event | Vì sao không phải chỉ là thao tác |
 |---|---|---|---|
-| Cả Preclass | | | |
-| Xem video | | | |
-| Trợ giảng AI | | | |
-| Sổ hiểu bài | | | |
+| Cả Preclass | Người học chuẩn bị một ý trọng tâm của bài sắp học bằng cách học nội dung, làm rõ chỗ vướng và tự kiểm tra. Xong khi tự diễn đạt đúng ý đó bằng lời mình và vận dụng được vào một câu hỏi hoặc ví dụ liên quan. Không bắt buộc dùng cả ba tính năng. | Người học đã thể hiện được cách hiểu đúng và một lần vận dụng phù hợp. Data hiện tại chỉ có bằng chứng gần đúng qua nội dung ở file 05/07, cần đánh giá nội dung; không có sự kiện xác nhận hoàn tất chuẩn bị hay kết quả học tập tổng thể. | Giá trị là sẵn sàng tham gia buổi lớp và làm bài, nên số lần vào app, mở video hoặc nhắn AI chưa đủ để kết luận đã nhận giá trị. |
+| Xem video | Người học xem phần giảng về một ý cụ thể, dừng/xem lại khi cần, rồi tự giải thích ý đó hoặc giải một câu vận dụng. Xong khi phần giải thích/cách giải đúng trọng tâm của bài. | Người học đã giải thích hoặc vận dụng đúng ý vừa học. `cac_doan_da_xem` ở file 04, kết hợp độ dài ở file 03, chỉ cho biết độ phủ nội dung đã phát; nếu có phần tự giải thích ở file 05/07 thì cần đọc và đánh giá thêm. Data không có kết quả đúng/sai của câu hỏi giữa video. | Mở video, phát đủ thời lượng hay `video_ended` đều có thể xảy ra khi người học không chú ý hoặc tua; chưa chứng minh nắm được kiến thức. |
+| Trợ giảng AI | Người học nêu một chỗ chưa hiểu cho Snoop hoặc trả lời câu gợi mở của bạn học AI, rồi dùng phản hồi để tự giải thích lại hay sửa cách giải. Xong khi tự giải quyết được đúng chỗ vướng ban đầu. | Sau phản hồi AI, người học đã đưa ra lời giải thích/cách giải đúng, thể hiện đã gỡ được chỗ vướng. Có thể tìm bằng chứng trong tin tiếp theo ở file 05 hoặc bản viết liên quan ở file 07, nếu xác định được cùng vấn đề; phải đọc nội dung, không mặc định tin tiếp theo là kết quả của lượt hỏi trước. | `cau_ai_tra_loi` chỉ chứng minh AI tạo ra output. Một lời cảm ơn hay việc không hỏi tiếp không đủ chứng minh đã hiểu; người học cũng có thể bỏ cuộc hoặc chép lời AI. |
+| Sổ hiểu bài | Người học viết lại một ý của module bằng lời mình, đối chiếu nhận xét của Snoop và sửa nếu cần. Xong khi bản viết nêu đúng ý cốt lõi, không còn sai lệch trọng tâm; khi ôn, tự trả lời lại được ý đó. | Có bản viết thể hiện cách hiểu đúng ở `hoc_vien_viet`; nếu có ôn tập thì `tra_loi_khi_on_tap` đúng là bằng chứng bổ sung về khả năng nhớ lại. Cần đối chiếu nội dung bài; `snoop_nhan_xet` và `snoop_nhan_xet_on_tap` hỗ trợ đánh giá, không tự bảo đảm kết luận đúng. | Mở sổ, có chữ hoặc nhận được nhiều lượt nhận xét chưa chứng minh hiểu. Giá trị nằm ở nội dung người học tự diễn đạt và khả năng nhớ/vận dụng, không ở số lần bấm. |
+
+**Quy tắc đọc Core Action Card:** Các tiêu chí “xong” ở trên là đề xuất về giá trị cần đạt, không phải nhãn đã có trong data. Với file 05/07, cần đọc nội dung và đối chiếu kiến thức bài để đánh giá đúng trọng tâm. `so_hieu_bai_reviewed` chỉ ghi Snoop nhận xét xong, không đồng nghĩa người học đã hiểu. File 07 chỉ giữ bản viết cuối nên không đủ chứng minh tiến bộ qua từng lần sửa; Sổ hiểu bài cũng chỉ có từ 17/11/2026, không thể dùng việc thiếu bản viết để kết luận người học trước đó không nhận giá trị.
 
 ## Kết luận nhịp (Bước 3)
 
-> Với người học Preclass, core action … thường xảy ra …, vì …. Vì vậy nhịp đo hợp là …, không phải ….
+> Với người học Preclass, core action chuẩn bị và tự kiểm tra mức hiểu một ý của bài có khả năng xảy ra theo từng ngày học/chặng nội dung, tập trung thành các đợt khi người học cần theo tiến độ khoá. Vì vậy nhịp đo hợp là theo ngày học/chặng nội dung, kèm cửa sổ tuần để tổng hợp việc quay lại, không phải mặc định đòi hỏi làm core action mỗi ngày theo DAU. Đây là giả thuyết từ ngữ cảnh sản phẩm và nhịp hành vi quan sát được; data chưa xác nhận trực tiếp tần suất hoàn thành core action.
 
 **Quan sát từ `02_app_sessions.csv`:**
+
+- Chỉ lấy `su_kien=session_started` để mô tả mở phiên, tránh cộng lẫn đăng nhập, mở màn và đăng xuất. Có **1.939** dòng mở phiên của **583** người học từ **06/10 đến 30/11/2026**. Giờ dùng rải trong ngày: **754/1.939 (38,9%)** lượt từ 08:00 đến trước 13:00, **485/1.939 (25,0%)** từ 18:00 đến trước 24:00, theo giờ Việt Nam; không có cơ sở coi chỉ học buổi tối là nhịp chung.
+- Trong **7 tuần lịch trọn vẹn từ 12/10 đến 29/11/2026** (thứ Hai–Chủ nhật), gộp theo `(ma_hv, tuần)` rồi đếm số ngày có ít nhất một `session_started`. Có **844 cặp người học–tuần có mở phiên**, thuộc **578 người học**; **569** cặp chỉ mở phiên vào 1 ngày, **179** cặp vào 2 ngày. Tổng cộng **748/844 (88,6%)** có 1–2 ngày mở phiên/tuần; trung vị là **1 ngày**. Mẫu này phù hợp hơn với việc dùng theo đợt so với giả định mọi người đều vào hằng ngày. Mẫu số chỉ gồm tuần có mở phiên, không bao gồm tuần vắng mặt và không phải tỷ lệ retention của toàn bộ tài khoản.
+
+**Đối chiếu nội dung từng ngày học từ `04_video_events.csv`:**
+
+Lọc `su_kien=video_opened`, nhóm theo `ngay_hoc` và ngày lịch của `thoi_diem_vn`, đếm `ma_hv` duy nhất trong từng nhóm để tránh một người mở nhiều video làm tăng số người:
+
+| Nội dung | Ngày lịch có nhiều người mở nhất | Số người học duy nhất trong ngày đó |
+|---|---|---|
+| `ngay_hoc=5` | 12/11/2026 | 80 |
+| `ngay_hoc=6` | 13/11/2026 | 69 |
+| `ngay_hoc=7` | 14/11/2026 | 52 |
+| `ngay_hoc=8` | 16/11/2026 | 88 |
+| `ngay_hoc=9` | 17/11/2026 | 59 |
+
+Các đỉnh mở bài nối tiếp nhau gợi ý tiến độ theo nội dung trong đợt tháng 11; một số giai đoạn có thể học nhiều ngày gần nhau. Cùng nội dung `ngay_hoc=8` vẫn được mở vào **16 ngày lịch khác nhau** trong toàn bộ log, nên không thể gán ngày học thứ 8 thành một ngày lịch cố định cho mọi người. Các số trên là tổng hợp nhiều người, không chứng minh cùng một người đi qua toàn bộ chuỗi bài đó.
+
+**Đối chiếu với dự đoán và cách đo:** Quan sát phù hợp với giả thuyết học theo đợt/nội dung, nhưng chưa đủ để chốt lịch cố định như “2 buổi mỗi tuần”. Trước mắt, theo dõi người học có hoàn thành tiêu chí core action ở một ngày học và quay lại làm ở ngày học tiếp theo hay không; dùng tuần để tổng hợp bổ sung. Chỉ tính là nhận giá trị khi có bằng chứng nội dung theo Core Action Card, còn mở phiên/mở video dùng để mô tả nhịp sử dụng. Data không có lịch lớp, lịch nhắc hay thời điểm mở khoá nội dung, nên chưa phân biệt được nhịp tự nhiên với nhịp do lớp học hoặc lời nhắc tạo ra. Cũng không dùng `ngay_tao_tai_khoan` làm ngày bắt đầu học vì nhiều tài khoản được tạo hàng loạt.
