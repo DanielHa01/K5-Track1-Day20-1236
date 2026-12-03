@@ -18,7 +18,7 @@
 
 **Câu hỏi Snoop và câu trả lời** (ảnh chụp): [Screenshot](./img/snoop-1.png)
 
-Câu trả lời đó có giúp bạn hiểu không, vì sao:
+Câu trả lời đó có giúp bạn hiểu không, vì sao: khá là hiểu
 
 ## Core Action Card (Bước 2)
 
