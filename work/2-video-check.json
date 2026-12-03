@@ -1,0 +1,156 @@
+[
+  {
+    "ma_hv": "HV32F23B",
+    "video": "d03-r2-v01",
+    "duration": 229.2,
+    "event_rows": 38,
+    "intervals": [
+      [
+        0,
+        19.3
+      ],
+      [
+        62.1,
+        69.0
+      ]
+    ],
+    "covered_seconds": 26.2,
+    "coverage_pct": 11.431,
+    "ended": false,
+    "complete": false
+  },
+  {
+    "ma_hv": "HV142B6E",
+    "video": "d03-r2-v06",
+    "duration": 190.9,
+    "event_rows": 11,
+    "intervals": [
+      [
+        0,
+        116.2
+      ]
+    ],
+    "covered_seconds": 116.2,
+    "coverage_pct": 60.87,
+    "ended": false,
+    "complete": false
+  },
+  {
+    "ma_hv": "HV413E00",
+    "video": "d08-r1-v04",
+    "duration": 170.5,
+    "event_rows": 5,
+    "intervals": [
+      [
+        158.4,
+        170.5
+      ]
+    ],
+    "covered_seconds": 12.1,
+    "coverage_pct": 7.097,
+    "ended": true,
+    "complete": false
+  },
+  {
+    "ma_hv": "HV73A392",
+    "video": "d05-v01-gia-thuyet-nao-test-truoc",
+    "duration": 601.3,
+    "event_rows": 1,
+    "intervals": [],
+    "covered_seconds": 0,
+    "coverage_pct": 0.0,
+    "ended": false,
+    "complete": false
+  },
+  {
+    "ma_hv": "HV66CBDC",
+    "video": "d06-r1-v06",
+    "duration": 251.9,
+    "event_rows": 7,
+    "intervals": [
+      [
+        0,
+        166.8
+      ]
+    ],
+    "covered_seconds": 166.8,
+    "coverage_pct": 66.217,
+    "ended": false,
+    "complete": false
+  },
+  {
+    "ma_hv": "HV739156",
+    "video": "d04-r3-v04",
+    "duration": 150.4,
+    "event_rows": 4,
+    "intervals": [
+      [
+        0,
+        150.4
+      ]
+    ],
+    "covered_seconds": 150.4,
+    "coverage_pct": 100.0,
+    "ended": true,
+    "complete": true
+  },
+  {
+    "ma_hv": "HV27DCAD",
+    "video": "d01-r1-v02",
+    "duration": 369.8,
+    "event_rows": 1,
+    "intervals": [],
+    "covered_seconds": 0,
+    "coverage_pct": 0.0,
+    "ended": false,
+    "complete": false
+  },
+  {
+    "ma_hv": "HVE1F2C5",
+    "video": "d04-r3-v03",
+    "duration": 162.9,
+    "event_rows": 27,
+    "intervals": [
+      [
+        0,
+        162.9
+      ]
+    ],
+    "covered_seconds": 162.9,
+    "coverage_pct": 100.0,
+    "ended": true,
+    "complete": true
+  },
+  {
+    "ma_hv": "HV871FA0",
+    "video": "d01-r1-v03",
+    "duration": 195.1,
+    "event_rows": 9,
+    "intervals": [
+      [
+        0,
+        195.1
+      ]
+    ],
+    "covered_seconds": 195.1,
+    "coverage_pct": 100.0,
+    "ended": true,
+    "complete": true
+  },
+  {
+    "ma_hv": "HV34D7BF",
+    "video": "d04-r3-v01",
+    "duration": 233.3,
+    "event_rows": 34,
+    "intervals": [
+      [
+        0,
+        233.3
+      ]
+    ],
+    "covered_seconds": 233.3,
+    "coverage_pct": 100.0,
+    "ended": true,
+    "complete": true
+  }
+]

@@ -1,0 +1,954 @@
+{
+  "window": {
+    "start": "2026-10-07",
+    "end": "2026-11-30",
+    "notebook_start": "2026-11-17"
+  },
+  "accounts": 2115,
+  "excluded": 26,
+  "retained": 2089,
+  "active": 595,
+  "ever_active": 683,
+  "never_active": 1406,
+  "groups": [
+    {
+      "group": "(không ghi)",
+      "accounts": 53,
+      "active": 7,
+      "ever_active": 9,
+      "video_events": 191,
+      "chat_messages": 30
+    },
+    {
+      "group": "2A",
+      "accounts": 148,
+      "active": 0,
+      "ever_active": 0,
+      "video_events": 0,
+      "chat_messages": 0
+    },
+    {
+      "group": "2B",
+      "accounts": 148,
+      "active": 0,
+      "ever_active": 1,
+      "video_events": 0,
+      "chat_messages": 0
+    },
+    {
+      "group": "3A",
+      "accounts": 329,
+      "active": 44,
+      "ever_active": 108,
+      "video_events": 1107,
+      "chat_messages": 385
+    },
+    {
+      "group": "3B",
+      "accounts": 328,
+      "active": 40,
+      "ever_active": 61,
+      "video_events": 1112,
+      "chat_messages": 77
+    },
+    {
+      "group": "AI20K Level 2",
+      "accounts": 362,
+      "active": 17,
+      "ever_active": 17,
+      "video_events": 338,
+      "chat_messages": 2
+    },
+    {
+      "group": "AI20K Level 3-4",
+      "accounts": 721,
+      "active": 487,
+      "ever_active": 487,
+      "video_events": 43647,
+      "chat_messages": 1585
+    },
+    {
+      "group": "dev",
+      "accounts": 5,
+      "active": 3,
+      "ever_active": 3,
+      "video_events": 1278,
+      "chat_messages": 134
+    },
+    {
+      "group": "labcoach-k3",
+      "accounts": 21,
+      "active": 0,
+      "ever_active": 0,
+      "video_events": 0,
+      "chat_messages": 0
+    }
+  ],
+  "video": {
+    "pairs": 4981,
+    "valid_pairs": 4950,
+    "missing_duration_pairs": 31,
+    "opens": 9706,
+    "viewers": 590,
+    "coverage_completion": {
+      "n": 2096,
+      "d": 4950,
+      "pct": 42.34
+    },
+    "ended_completion": {
+      "n": 1981,
+      "d": 4950,
+      "pct": 40.02
+    },
+    "completed_people": {
+      "n": 209,
+      "d": 590,
+      "pct": 35.42
+    },
+    "ended_people": {
+      "n": 212,
+      "d": 590,
+      "pct": 35.93
+    },
+    "ended_but_low_coverage": 90,
+    "complete_without_ended": 205,
+    "raw_play_over_100": 947
+  },
+  "ai": {
+    "n": 206,
+    "d": 595,
+    "pct": 34.62
+  },
+  "ai_messages": 1535,
+  "ai_all_agents": {
+    "n": 208,
+    "d": 595,
+    "pct": 34.96
+  },
+  "ai_exclude_buttons": {
+    "n": 177,
+    "d": 595,
+    "pct": 29.75
+  },
+  "ai_button_messages": 525,
+  "ai_missing_position": 219,
+  "latency": {
+    "p95_seconds": 5.597,
+    "recorded": 1535,
+    "missing": 0
+  },
+  "activation": {
+    "n": 163,
+    "d": 511,
+    "pct": 31.9
+  },
+  "retention_w1": {
+    "n": 87,
+    "d": 367,
+    "pct": 23.71
+  },
+  "engagement": {
+    "n": 235,
+    "d": 651,
+    "pct": 36.1
+  },
+  "notebook": {
+    "active_since_launch": 317,
+    "openers": 115,
+    "writers": 25,
+    "written_ideas": 93,
+    "adoption": {
+      "n": 25,
+      "d": 317,
+      "pct": 7.89
+    },
+    "open_rate": {
+      "n": 115,
+      "d": 317,
+      "pct": 36.28
+    },
+    "writer_among_openers": {
+      "n": 25,
+      "d": 115,
+      "pct": 21.74
+    },
+    "writers_without_open": 0,
+    "repeat_reviewers": 13,
+    "recall_people": 6,
+    "recall_ideas": 7,
+    "outcome_people": 14,
+    "outcome_ideas": 25,
+    "outcome_rate": {
+      "n": 14,
+      "d": 317,
+      "pct": 4.42
+    },
+    "outcome_weeks": [
+      {
+        "start": "2026-11-17",
+        "end": "2026-11-23",
+        "people": 5,
+        "ideas": 7
+      },
+      {
+        "start": "2026-11-24",
+        "end": "2026-11-30",
+        "people": 9,
+        "ideas": 18
+      }
+    ],
+    "labels": {
+      "core_correct": 25,
+      "partial": 49,
+      "incorrect": 19
+    }
+  },
+  "forks": {
+    "unfiltered_active": 598,
+    "unfiltered_video": {
+      "pairs": 5062,
+      "valid_pairs": 5029,
+      "missing_duration_pairs": 33,
+      "opens": 10076,
+      "viewers": 593,
+      "coverage_completion": {
+        "n": 2105,
+        "d": 5029,
+        "pct": 41.86
+      },
+      "ended_completion": {
+        "n": 2001,
+        "d": 5029,
+        "pct": 39.79
+      },
+      "completed_people": {
+        "n": 211,
+        "d": 593,
+        "pct": 35.58
+      },
+      "ended_people": {
+        "n": 214,
+        "d": 593,
+        "pct": 36.09
+      },
+      "ended_but_low_coverage": 103,
+      "complete_without_ended": 207,
+      "raw_play_over_100": 954
+    },
+    "unfiltered_ai": {
+      "n": 208,
+      "d": 598,
+      "pct": 34.78
+    },
+    "no_unnamed_active": 588,
+    "no_unnamed_video": {
+      "pairs": 4961,
+      "valid_pairs": 4930,
+      "missing_duration_pairs": 31,
+      "opens": 9655,
+      "viewers": 583,
+      "coverage_completion": {
+        "n": 2095,
+        "d": 4930,
+        "pct": 42.49
+      },
+      "ended_completion": {
+        "n": 1977,
+        "d": 4930,
+        "pct": 40.1
+      },
+      "completed_people": {
+        "n": 208,
+        "d": 583,
+        "pct": 35.68
+      },
+      "ended_people": {
+        "n": 210,
+        "d": 583,
+        "pct": 36.02
+      },
+      "ended_but_low_coverage": 87,
+      "complete_without_ended": 205,
+      "raw_play_over_100": 946
+    },
+    "full_period_active": 683,
+    "app_only_active": 595,
+    "chat_without_app": 0,
+    "session_twice": {
+      "n": 330,
+      "d": 579,
+      "pct": 56.99
+    },
+    "study_two_days": {
+      "n": 233,
+      "d": 446,
+      "pct": 52.24
+    },
+    "study_people": 446,
+    "one_day_multiple_sessions": 93,
+    "full_period_app_only": 608
+  },
+  "before": {
+    "active": 434,
+    "ai": {
+      "n": 125,
+      "d": 434,
+      "pct": 28.8
+    },
+    "video": {
+      "pairs": 3048,
+      "valid_pairs": 3039,
+      "missing_duration_pairs": 9,
+      "opens": 5373,
+      "viewers": 426,
+      "coverage_completion": {
+        "n": 1239,
+        "d": 3039,
+        "pct": 40.77
+      },
+      "ended_completion": {
+        "n": 1146,
+        "d": 3039,
+        "pct": 37.71
+      },
+      "completed_people": {
+        "n": 150,
+        "d": 426,
+        "pct": 35.21
+      },
+      "ended_people": {
+        "n": 151,
+        "d": 426,
+        "pct": 35.45
+      },
+      "ended_but_low_coverage": 36,
+      "complete_without_ended": 129,
+      "raw_play_over_100": 564
+    },
+    "latency_p95_seconds": 5.276
+  },
+  "after": {
+    "active": 317,
+    "ai": {
+      "n": 102,
+      "d": 317,
+      "pct": 32.18
+    },
+    "video": {
+      "pairs": 1967,
+      "valid_pairs": 1967,
+      "missing_duration_pairs": 0,
+      "opens": 3693,
+      "viewers": 311,
+      "coverage_completion": {
+        "n": 847,
+        "d": 1967,
+        "pct": 43.06
+      },
+      "ended_completion": {
+        "n": 788,
+        "d": 1967,
+        "pct": 40.06
+      },
+      "completed_people": {
+        "n": 109,
+        "d": 311,
+        "pct": 35.05
+      },
+      "ended_people": {
+        "n": 104,
+        "d": 311,
+        "pct": 33.44
+      },
+      "ended_but_low_coverage": 21,
+      "complete_without_ended": 80,
+      "raw_play_over_100": 345
+    },
+    "latency_p95_seconds": 5.828
+  },
+  "video_bins": [
+    {
+      "from_pct": 0,
+      "to_pct": 10,
+      "pairs": 2583
+    },
+    {
+      "from_pct": 10,
+      "to_pct": 20,
+      "pairs": 2468
+    },
+    {
+      "from_pct": 20,
+      "to_pct": 30,
+      "pairs": 2385
+    },
+    {
+      "from_pct": 30,
+      "to_pct": 40,
+      "pairs": 2333
+    },
+    {
+      "from_pct": 40,
+      "to_pct": 50,
+      "pairs": 2283
+    },
+    {
+      "from_pct": 50,
+      "to_pct": 60,
+      "pairs": 2239
+    },
+    {
+      "from_pct": 60,
+      "to_pct": 70,
+      "pairs": 2212
+    },
+    {
+      "from_pct": 70,
+      "to_pct": 80,
+      "pairs": 2187
+    },
+    {
+      "from_pct": 80,
+      "to_pct": 90,
+      "pairs": 2151
+    },
+    {
+      "from_pct": 90,
+      "to_pct": 100,
+      "pairs": 2082
+    }
+  ],
+  "ai_points": [
+    {
+      "study_day": 1,
+      "minute": 0,
+      "messages": 93
+    },
+    {
+      "study_day": 1,
+      "minute": 1,
+      "messages": 59
+    },
+    {
+      "study_day": 1,
+      "minute": 2,
+      "messages": 47
+    },
+    {
+      "study_day": 1,
+      "minute": 3,
+      "messages": 103
+    },
+    {
+      "study_day": 1,
+      "minute": 4,
+      "messages": 11
+    },
+    {
+      "study_day": 1,
+      "minute": 5,
+      "messages": 62
+    },
+    {
+      "study_day": 1,
+      "minute": 6,
+      "messages": 26
+    },
+    {
+      "study_day": 2,
+      "minute": 0,
+      "messages": 23
+    },
+    {
+      "study_day": 2,
+      "minute": 1,
+      "messages": 3
+    },
+    {
+      "study_day": 2,
+      "minute": 2,
+      "messages": 43
+    },
+    {
+      "study_day": 2,
+      "minute": 3,
+      "messages": 16
+    },
+    {
+      "study_day": 2,
+      "minute": 4,
+      "messages": 12
+    },
+    {
+      "study_day": 2,
+      "minute": 5,
+      "messages": 23
+    },
+    {
+      "study_day": 3,
+      "minute": 0,
+      "messages": 27
+    },
+    {
+      "study_day": 3,
+      "minute": 1,
+      "messages": 17
+    },
+    {
+      "study_day": 3,
+      "minute": 2,
+      "messages": 52
+    },
+    {
+      "study_day": 3,
+      "minute": 3,
+      "messages": 43
+    },
+    {
+      "study_day": 4,
+      "minute": 0,
+      "messages": 44
+    },
+    {
+      "study_day": 4,
+      "minute": 1,
+      "messages": 20
+    },
+    {
+      "study_day": 4,
+      "minute": 2,
+      "messages": 30
+    },
+    {
+      "study_day": 4,
+      "minute": 3,
+      "messages": 58
+    },
+    {
+      "study_day": 5,
+      "minute": 0,
+      "messages": 12
+    },
+    {
+      "study_day": 5,
+      "minute": 1,
+      "messages": 8
+    },
+    {
+      "study_day": 5,
+      "minute": 2,
+      "messages": 17
+    },
+    {
+      "study_day": 5,
+      "minute": 3,
+      "messages": 27
+    },
+    {
+      "study_day": 5,
+      "minute": 4,
+      "messages": 15
+    },
+    {
+      "study_day": 6,
+      "minute": 0,
+      "messages": 14
+    },
+    {
+      "study_day": 6,
+      "minute": 1,
+      "messages": 4
+    },
+    {
+      "study_day": 6,
+      "minute": 2,
+      "messages": 4
+    },
+    {
+      "study_day": 6,
+      "minute": 3,
+      "messages": 9
+    },
+    {
+      "study_day": 6,
+      "minute": 4,
+      "messages": 4
+    },
+    {
+      "study_day": 6,
+      "minute": 5,
+      "messages": 9
+    },
+    {
+      "study_day": 7,
+      "minute": 0,
+      "messages": 21
+    },
+    {
+      "study_day": 7,
+      "minute": 1,
+      "messages": 5
+    },
+    {
+      "study_day": 7,
+      "minute": 2,
+      "messages": 23
+    },
+    {
+      "study_day": 7,
+      "minute": 3,
+      "messages": 22
+    },
+    {
+      "study_day": 7,
+      "minute": 4,
+      "messages": 16
+    },
+    {
+      "study_day": 8,
+      "minute": 0,
+      "messages": 10
+    },
+    {
+      "study_day": 8,
+      "minute": 1,
+      "messages": 8
+    },
+    {
+      "study_day": 8,
+      "minute": 2,
+      "messages": 25
+    },
+    {
+      "study_day": 8,
+      "minute": 3,
+      "messages": 25
+    },
+    {
+      "study_day": 8,
+      "minute": 4,
+      "messages": 15
+    },
+    {
+      "study_day": 9,
+      "minute": 0,
+      "messages": 15
+    },
+    {
+      "study_day": 9,
+      "minute": 1,
+      "messages": 8
+    },
+    {
+      "study_day": 9,
+      "minute": 2,
+      "messages": 7
+    },
+    {
+      "study_day": 9,
+      "minute": 3,
+      "messages": 21
+    },
+    {
+      "study_day": 9,
+      "minute": 4,
+      "messages": 9
+    },
+    {
+      "study_day": 10,
+      "minute": 0,
+      "messages": 1
+    },
+    {
+      "study_day": 10,
+      "minute": 1,
+      "messages": 1
+    },
+    {
+      "study_day": 10,
+      "minute": 2,
+      "messages": 2
+    },
+    {
+      "study_day": 10,
+      "minute": 3,
+      "messages": 1
+    },
+    {
+      "study_day": 11,
+      "minute": 0,
+      "messages": 2
+    },
+    {
+      "study_day": 11,
+      "minute": 2,
+      "messages": 4
+    },
+    {
+      "study_day": 11,
+      "minute": 3,
+      "messages": 8
+    },
+    {
+      "study_day": 12,
+      "minute": 0,
+      "messages": 1
+    },
+    {
+      "study_day": 13,
+      "minute": 0,
+      "messages": 4
+    },
+    {
+      "study_day": 13,
+      "minute": 1,
+      "messages": 8
+    },
+    {
+      "study_day": 13,
+      "minute": 3,
+      "messages": 2
+    },
+    {
+      "study_day": 13,
+      "minute": 4,
+      "messages": 6
+    },
+    {
+      "study_day": 14,
+      "minute": 0,
+      "messages": 12
+    },
+    {
+      "study_day": 14,
+      "minute": 1,
+      "messages": 6
+    },
+    {
+      "study_day": 14,
+      "minute": 2,
+      "messages": 20
+    },
+    {
+      "study_day": 14,
+      "minute": 3,
+      "messages": 11
+    },
+    {
+      "study_day": 14,
+      "minute": 4,
+      "messages": 8
+    },
+    {
+      "study_day": 15,
+      "minute": 0,
+      "messages": 8
+    },
+    {
+      "study_day": 15,
+      "minute": 1,
+      "messages": 2
+    },
+    {
+      "study_day": 15,
+      "minute": 2,
+      "messages": 2
+    },
+    {
+      "study_day": 15,
+      "minute": 3,
+      "messages": 1
+    },
+    {
+      "study_day": 26,
+      "minute": 0,
+      "messages": 9
+    },
+    {
+      "study_day": 26,
+      "minute": 1,
+      "messages": 5
+    },
+    {
+      "study_day": 26,
+      "minute": 2,
+      "messages": 21
+    },
+    {
+      "study_day": 26,
+      "minute": 4,
+      "messages": 2
+    },
+    {
+      "study_day": 26,
+      "minute": 8,
+      "messages": 3
+    },
+    {
+      "study_day": 27,
+      "minute": 1,
+      "messages": 1
+    }
+  ],
+  "ai_by_hour": {
+    "0": 103,
+    "1": 71,
+    "2": 13,
+    "3": 4,
+    "4": 3,
+    "5": 11,
+    "6": 13,
+    "7": 14,
+    "8": 60,
+    "9": 179,
+    "10": 110,
+    "11": 95,
+    "12": 58,
+    "13": 65,
+    "14": 109,
+    "15": 90,
+    "16": 51,
+    "17": 87,
+    "18": 59,
+    "19": 42,
+    "20": 23,
+    "21": 20,
+    "22": 128,
+    "23": 127
+  },
+  "notebook_daily": [
+    {
+      "date": "2026-11-17",
+      "openers": 10,
+      "writers": 3,
+      "repeat_reviewers": 0
+    },
+    {
+      "date": "2026-11-18",
+      "openers": 11,
+      "writers": 1,
+      "repeat_reviewers": 0
+    },
+    {
+      "date": "2026-11-19",
+      "openers": 8,
+      "writers": 1,
+      "repeat_reviewers": 1
+    },
+    {
+      "date": "2026-11-20",
+      "openers": 7,
+      "writers": 1,
+      "repeat_reviewers": 0
+    },
+    {
+      "date": "2026-11-21",
+      "openers": 4,
+      "writers": 0,
+      "repeat_reviewers": 0
+    },
+    {
+      "date": "2026-11-22",
+      "openers": 7,
+      "writers": 2,
+      "repeat_reviewers": 1
+    },
+    {
+      "date": "2026-11-23",
+      "openers": 9,
+      "writers": 1,
+      "repeat_reviewers": 0
+    },
+    {
+      "date": "2026-11-24",
+      "openers": 5,
+      "writers": 1,
+      "repeat_reviewers": 1
+    },
+    {
+      "date": "2026-11-25",
+      "openers": 8,
+      "writers": 2,
+      "repeat_reviewers": 2
+    },
+    {
+      "date": "2026-11-26",
+      "openers": 9,
+      "writers": 5,
+      "repeat_reviewers": 3
+    },
+    {
+      "date": "2026-11-27",
+      "openers": 45,
+      "writers": 8,
+      "repeat_reviewers": 5
+    },
+    {
+      "date": "2026-11-28",
+      "openers": 11,
+      "writers": 0,
+      "repeat_reviewers": 0
+    },
+    {
+      "date": "2026-11-29",
+      "openers": 7,
+      "writers": 1,
+      "repeat_reviewers": 1
+    },
+    {
+      "date": "2026-11-30",
+      "openers": 7,
+      "writers": 2,
+      "repeat_reviewers": 1
+    }
+  ],
+  "hypothesis": {
+    "writers_ai": {
+      "n": 18,
+      "d": 25,
+      "pct": 72.0
+    },
+    "nonwriters_ai": {
+      "n": 84,
+      "d": 292,
+      "pct": 28.77
+    },
+    "ai_video_completion": {
+      "n": 138,
+      "d": 205,
+      "pct": 67.32
+    },
+    "nonai_video_completion": {
+      "n": 71,
+      "d": 385,
+      "pct": 18.44
+    },
+    "repeat_review_outcome": {
+      "n": 8,
+      "d": 13,
+      "pct": 61.54
+    },
+    "other_writer_outcome": {
+      "n": 6,
+      "d": 12,
+      "pct": 50.0
+    }
+  },
+  "naive_ai_answer": {
+    "ended_people_all_accounts": {
+      "n": 214,
+      "d": 2115,
+      "pct": 10.12
+    },
+    "ended_people_openers": {
+      "n": 214,
+      "d": 594,
+      "pct": 36.03
+    },
+    "snoop_people_all_accounts": {
+      "n": 293,
+      "d": 2115,
+      "pct": 13.85
+    }
+  }
+}
